@@ -59,7 +59,7 @@
 <details>
   <summary>Project stats</summary>
 
-- **AutoMint** has 6,200+ active users and processes $400K+ in transactions each month.
+- **AutoMint** has nearly **12,000 users** and has processed **$6.4M** in transactions to date. Monthly volume is **$400K+**.
 - **Hylist** processed 2,300+ reports and identified 1,600+ scammers before it closed.
 - **Client work** spans 150+ projects for 120+ clients over 4+ years.
 
