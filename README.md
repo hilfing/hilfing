@@ -16,8 +16,8 @@
 </p>
 
 <p align="center">
-  <strong>Hey, I’m HilFing 👋</strong> I write full-stack apps in TypeScript and Python.<br>
-  I like building things that update in real time, from trading interfaces to traffic lights.
+  I’m <strong>HilFing</strong>, co-founder and sole developer of <strong>AutoMint</strong>.<br>
+  I build secure payment and escrow systems for real-time marketplaces.
 </p>
 
 ## Projects
