@@ -15,22 +15,78 @@
   <a href="https://discord.com/users/1500529850652430426">Discord</a>
 </p>
 
-Hey, I’m **HilFing** 👋 I write full-stack apps in TypeScript and Python. I like building things that update in real time, from trading interfaces to traffic lights.
+<p align="center">
+  <strong>Hey, I’m HilFing 👋</strong> I write full-stack apps in TypeScript and Python.<br>
+  I like building things that update in real time, from trading interfaces to traffic lights.
+</p>
 
-I co-founded **[AutoMint](https://automint.online)**, a crypto marketplace. As its sole developer, I work on everything from live trade updates and escrow to fraud detection and server maintenance.
+## Projects
 
-## Other projects
+<table>
+  <tr>
+    <td colspan="2">
+      <a href="https://automint.online">
+        <picture>
+          <source media="(max-width: 700px)" srcset="assets/automint.svg">
+          <img src="assets/automint-wide.svg" width="100%" alt="AutoMint">
+        </picture>
+      </a>
+      <p>I co-founded <a href="https://automint.online"><strong>AutoMint</strong></a>, a crypto marketplace. As its sole developer, I built the live trading interface, escrow system and fraud checks. I also run the servers.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/hilfing/JarvisAI"><img src="assets/jarvisai.svg" width="100%" alt="JarvisAI"></a>
+      <p>An open-source Python assistant. For <a href="https://github.com/hilfing/Jarvis_V2_Console">Jarvis V2</a>, I built a C# client that talks to a Python server.</p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/hilfing/UrbanFlow"><img src="assets/urbanflow.svg" width="100%" alt="UrbanFlow"></a>
+      <p>A traffic light prototype that uses live GPS data and TensorFlow to give emergency vehicles priority at intersections.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://equityexch.com"><img src="assets/equityexch.svg" width="100%" alt="EquityExch"></a>
+      <p>A trading platform I built with Next.js and FastAPI. It supports Solana and Litecoin wallets.</p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="assets/hylist.svg" width="100%" alt="Hylist">
+      <p>A tool for reporting and investigating scams in gaming and Web3 marketplaces. Now retired.</p>
+    </td>
+  </tr>
+</table>
 
-- **[JarvisAI](https://github.com/hilfing/JarvisAI)** — An open-source Python assistant. For [V2](https://github.com/hilfing/Jarvis_V2_Console), I moved the interface into a C# client and kept the server in Python.
-- **[UrbanFlow](https://github.com/hilfing/UrbanFlow)** — A traffic light prototype that uses live GPS data and route predictions to give emergency vehicles priority at intersections.
-- **[EquityExch](https://equityexch.com)** — A Next.js and FastAPI trading platform that supports Solana and Litecoin wallets.
-- **Hylist** — A tool for reporting and investigating scams in gaming and Web3 marketplaces. Now retired.
+<details>
+  <summary>Project stats</summary>
 
-## My stack
+- **AutoMint** has 6,200+ active users and processes $400K+ in transactions each month.
+- **Hylist** processed 2,300+ reports and identified 1,600+ scammers before it closed.
+- **Client work** spans 150+ projects for 120+ clients over 4+ years.
 
-**Web & APIs** &nbsp; `TypeScript` `React` `Next.js` `Node.js` `Socket.IO` `Python` `FastAPI`<br>
-**Data** &nbsp; `PostgreSQL` `Prisma` `Redis` `MongoDB`<br>
-**Operations** &nbsp; `Linux` `Docker` `Nginx` `GitHub Actions` `Sentry`
+</details>
+
+## Tech stack
+
+<table>
+  <tr>
+    <td width="20%"><img src="assets/web.svg" width="26" align="middle" alt=""> <strong>Frontend</strong></td>
+    <td width="80%"><code>TypeScript</code> <code>React</code> <code>Next.js</code></td>
+  </tr>
+  <tr>
+    <td width="20%"><img src="assets/api.svg" width="26" align="middle" alt=""> <strong>Backend</strong></td>
+    <td width="80%"><code>Node.js</code> <code>Socket.IO</code> <code>Python</code> <code>FastAPI</code></td>
+  </tr>
+  <tr>
+    <td width="20%"><img src="assets/data.svg" width="26" align="middle" alt=""> <strong>Data</strong></td>
+    <td width="80%"><code>PostgreSQL</code> <code>Prisma</code> <code>Redis</code> <code>MongoDB</code></td>
+  </tr>
+  <tr>
+    <td width="20%"><img src="assets/ops.svg" width="26" align="middle" alt=""> <strong>Operations</strong></td>
+    <td width="80%"><code>Linux</code> <code>Docker</code> <code>Nginx</code> <code>GitHub Actions</code> <code>Sentry</code></td>
+  </tr>
+</table>
+
+## GitHub activity
 
 <div align="center">
   <picture>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="72" viewBox="0 0 360 72" role="img" aria-label="Hylist" color="#b0a8ff">
+  <title>Hylist</title>
+  <defs>
+    <clipPath id="clip"><rect width="360" height="72" rx="8"/></clipPath>
+    <pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r=".8" fill="#b0a8ff" opacity=".21"/></pattern>
+    <linearGradient id="tint"><stop stop-color="#b0a8ff" stop-opacity=".02"/><stop offset="1" stop-color="#b0a8ff" stop-opacity=".14"/></linearGradient>
+  </defs>
+  <g clip-path="url(#clip)">
+    <rect width="360" height="72" fill="#040a11"/>
+    <rect width="360" height="72" fill="url(#tint)"/>
+    <rect x="219" width="141" height="72" fill="url(#grid)"/>
+    <!-- Hylist in JaruratCustomHilfing -->
+    <path transform="translate(18 57.61) scale(0.07400 -0.07400)" fill="#edfff9" d="M0 115V464H87V323H215V383V392Q215 446 221 455Q227 464 262 464H302V115H262Q227 115 221 124Q215 133 215 184V193V250H87V115ZM366 259V492Q381 492 411.5 490.5Q442 489 457 488Q458 455 459 388.5Q460 322 461 289Q483 290 526 291Q569 292 591 293Q592 310 593 343.5Q594 377 595 394L636 436Q678 478 683 478Q688 478 688 369V260L663 235Q646 218 636.5 213.5Q627 209 606 209H575Q574 194 573 164Q572 134 571 119Q556 118 525.5 116.5Q495 115 480 115V209H449Q428 209 418.5 213.5Q409 218 392 234ZM752 109V485H846V189H1043Q991 135 964 109ZM1133 452Q1159 478 1180 478H1202V158L1173 130Q1145 102 1126 102H1108V427ZM1287 465 1308 491H1538Q1564 465 1577 451L1541 414Q1504 377 1500 377Q1495 377 1493 393Q1492 403 1482.5 405Q1473 407 1424 407H1357V347Q1387 346 1448 344.5Q1509 343 1540 343L1561 317Q1576 299 1578.5 286.5Q1581 274 1581 226Q1581 177 1578.5 165.5Q1576 154 1560 138L1538 115H1424Q1338 115 1321 117Q1304 119 1293 132L1277 149L1313 186Q1343 216 1349 216Q1352 216 1355 209Q1358 201 1364 198.5Q1370 196 1390 196Q1394 196 1405.5 196.5Q1417 197 1425 197L1491 199V260Q1462 260 1403.5 262Q1345 264 1316 264Q1300 281 1266 313V376Q1266 421 1269 433.5Q1272 446 1287 465ZM1649 411V491H1951V411H1844V205Q1829 190 1799.5 162Q1770 134 1756 119V411Z"/>
+    <g transform="translate(277 36)" fill="none" stroke="#b0a8ff" stroke-linecap="round" stroke-linejoin="round">
+      <g stroke-opacity=".36"><path d="M-59 -29 -39 -12 -49 20 -10 27 37 16 53 -13 19 -21 -39 -12M-39 -12 37 16M-61 5 -39 -12M37 16l17 17M53 -13l-6 -27"/>
+      <circle cx="-39" cy="-12" r="3" fill="currentColor"/><circle cx="37" cy="16" r="3" fill="currentColor"/><circle cx="-49" cy="20" r="3"/></g>
+      <path d="M0 -26Q8 -19 21 -17V-2Q21 15 0 26Q-21 15 -21 -2V-17Q-8 -19 0 -26Z" fill="#151831" stroke-width="2.2"/>
+      <path d="m-9 0 6 6 13 -14" stroke-width="3" stroke="#ebeaff"/>
+    </g>
+    <g transform="translate(336 12)"></g>
+  </g>
+  <rect x=".5" y=".5" width="359" height="71" rx="8" fill="none" stroke="#b0a8ff" stroke-opacity=".28"/>
+</svg>
