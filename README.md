@@ -9,10 +9,10 @@
 </div>
 
 <p align="center">
-  <a href="https://hilfing.dev"><strong>Portfolio</strong></a> &nbsp; · &nbsp;
-  <a href="mailto:contact@hilfing.dev">Email</a> &nbsp; · &nbsp;
-  <a href="https://t.me/hilfing">Telegram</a> &nbsp; · &nbsp;
-  <a href="https://discord.com/users/1500529850652430426">Discord</a>
+  <a href="https://hilfing.dev"><img src="assets/portfolio.svg" alt="Portfolio" /></a>
+  <a href="mailto:contact@hilfing.dev"><img src="assets/email.svg" alt="Email" /></a>
+  <a href="https://t.me/hilfing"><img src="assets/telegram.svg" alt="Telegram" /></a>
+  <a href="https://discord.com/users/1500529850652430426"><img src="assets/discord.svg" alt="Discord" /></a>
 </p>
 
 <p align="center">
