@@ -83,8 +83,6 @@ $ automint --status
   </picture>
 </div>
 
-<sub>Self-hosted panel — regenerated daily from the GitHub GraphQL API by <a href=".github/workflows/telemetry.yml">a scheduled Action</a>. No third-party stats services.</sub>
-
 ---
 
 <div align="center">
