@@ -1,9 +1,9 @@
 <div align="center">
   <a href="https://hilfing.dev">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/header.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="assets/header-light.svg" />
-      <img src="assets/header.svg" width="100%" alt="HilFing — full-stack developer and co-founder of AutoMint" />
+      <source media="(prefers-color-scheme: dark)" srcset="assets/resonance.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="assets/resonance-light.svg" />
+      <img src="assets/resonance.svg" width="100%" alt="HilFing — full-stack developer and co-founder of AutoMint" />
     </picture>
   </a>
 </div>
