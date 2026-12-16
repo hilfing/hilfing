@@ -36,21 +36,21 @@
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://github.com/hilfing/JarvisAI"><img src="assets/jarvisai.svg" width="100%" alt="JarvisAI"></a>
+      <a href="https://github.com/hilfing/JarvisAI"><picture><source media="(max-width: 700px)" srcset="assets/jarvisai-compact.svg"><img src="assets/jarvisai.svg" width="100%" alt="JarvisAI"></picture></a>
       <p>An open-source Python assistant. For <a href="https://github.com/hilfing/Jarvis_V2_Console">Jarvis V2</a>, I built a C# client that talks to a Python server.</p>
     </td>
     <td width="50%" valign="top">
-      <a href="https://github.com/hilfing/UrbanFlow"><img src="assets/urbanflow.svg" width="100%" alt="UrbanFlow"></a>
-      <p>A traffic light prototype that uses live GPS data and TensorFlow to give emergency vehicles priority at intersections.</p>
+      <a href="https://github.com/hilfing/UrbanFlow"><picture><source media="(max-width: 700px)" srcset="assets/urbanflow-compact.svg"><img src="assets/urbanflow.svg" width="100%" alt="UrbanFlow"></picture></a>
+      <p>A traffic light prototype that uses GPS and TensorFlow to prioritise emergency vehicles.</p>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://equityexch.com"><img src="assets/equityexch.svg" width="100%" alt="EquityExch"></a>
+      <a href="https://equityexch.com"><picture><source media="(max-width: 700px)" srcset="assets/equityexch-compact.svg"><img src="assets/equityexch.svg" width="100%" alt="EquityExch"></picture></a>
       <p>A trading platform I built with Next.js and FastAPI. It supports Solana and Litecoin wallets.</p>
     </td>
     <td width="50%" valign="top">
-      <img src="assets/hylist.svg" width="100%" alt="Hylist">
+      <picture><source media="(max-width: 700px)" srcset="assets/hylist-compact.svg"><img src="assets/hylist.svg" width="100%" alt="Hylist"></picture>
       <p>A tool for reporting and investigating scams in gaming and Web3 marketplaces. Now retired.</p>
     </td>
   </tr>
@@ -69,20 +69,20 @@
 
 <table>
   <tr>
-    <td width="20%"><img src="assets/web.svg" width="26" align="middle" alt=""> <strong>Frontend</strong></td>
-    <td width="80%"><code>TypeScript</code> <code>React</code> <code>Next.js</code></td>
+    <td width="172"><img src="assets/web.svg" width="26" align="middle" alt="">&nbsp;<strong>Frontend</strong></td>
+    <td width="708"><code>TypeScript</code> <code>React</code> <code>Next.js</code></td>
   </tr>
   <tr>
-    <td width="20%"><img src="assets/api.svg" width="26" align="middle" alt=""> <strong>Backend</strong></td>
-    <td width="80%"><code>Node.js</code> <code>Socket.IO</code> <code>Python</code> <code>FastAPI</code></td>
+    <td width="172"><img src="assets/api.svg" width="26" align="middle" alt="">&nbsp;<strong>Backend</strong></td>
+    <td width="708"><code>Node.js</code> <code>Socket.IO</code> <code>Python</code> <code>FastAPI</code></td>
   </tr>
   <tr>
-    <td width="20%"><img src="assets/data.svg" width="26" align="middle" alt=""> <strong>Data</strong></td>
-    <td width="80%"><code>PostgreSQL</code> <code>Prisma</code> <code>Redis</code> <code>MongoDB</code></td>
+    <td width="172"><img src="assets/data.svg" width="26" align="middle" alt="">&nbsp;<strong>Data</strong></td>
+    <td width="708"><code>PostgreSQL</code> <code>Prisma</code> <code>Redis</code> <code>MongoDB</code></td>
   </tr>
   <tr>
-    <td width="20%"><img src="assets/ops.svg" width="26" align="middle" alt=""> <strong>Operations</strong></td>
-    <td width="80%"><code>Linux</code> <code>Docker</code> <code>Nginx</code> <code>GitHub Actions</code> <code>Sentry</code></td>
+    <td width="172"><img src="assets/ops.svg" width="26" align="middle" alt="">&nbsp;<strong>Operations</strong></td>
+    <td width="708"><code>Linux</code> <code>Docker</code> <code>Nginx</code> <code>GitHub Actions</code> <code>Sentry</code></td>
   </tr>
 </table>
 
