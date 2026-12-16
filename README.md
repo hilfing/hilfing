@@ -27,8 +27,8 @@
     <td colspan="2">
       <a href="https://automint.online">
         <picture>
-          <source media="(max-width: 700px)" srcset="assets/automint.svg">
-          <img src="assets/automint-wide.svg" width="100%" alt="AutoMint — nearly 12,000 users, $6.4M total transaction volume, $400K+ monthly volume">
+          <source media="(max-width: 700px)" srcset="assets/automint-stats.svg">
+          <img src="assets/automint-stats-wide.svg" width="100%" alt="AutoMint — nearly 12,000 users, $6.4M total transaction volume, $400K+ monthly volume">
         </picture>
       </a>
       <p>I co-founded <a href="https://automint.online"><strong>AutoMint</strong></a>, a crypto marketplace. As its sole developer, I built the live trading interface, escrow system and fraud checks. I also run the servers.</p>
