@@ -16,8 +16,9 @@
 </p>
 
 <p align="center">
-  I’m <strong>HilFing</strong>, co-founder and sole developer of <strong>AutoMint</strong>.<br>
-  I build secure payment and escrow systems for real-time marketplaces.
+  I’m <strong>HilFing</strong>, a full-stack developer with <strong>4+ years of experience</strong>.<br>
+  I build web apps in TypeScript and Python, from React interfaces and APIs to production deployments.<br>
+  My projects range from an open-source AI assistant to <strong>AutoMint</strong>, a crypto marketplace I co-founded and built solo.
 </p>
 
 ## Projects
