@@ -1,6 +1,7 @@
 // node scripts/profile.mjs ../portfolio
 // Uses the portfolio checkout with npm dependencies installed, Python + fonttools[woff].
 // GitHub loads SVGs as images, so the display type needs self-contained outlines.
+import { publish } from './automint.mjs';
 import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -10,9 +11,7 @@ import { pathToFileURL } from 'node:url';
 const root = resolve(process.argv[2] || '../portfolio');
 const fonts = JSON.parse(execFileSync('python', ['scripts/outlines.py', root], { encoding: 'utf8' }));
 const { shoulder, foot, inlay } = await import(pathToFileURL(resolve(root, 'src/monogram.js')));
-const { experience, projects, layers, volume } = await import(
-  pathToFileURL(resolve(root, 'src/data.js'))
-);
+const { experience, projects, layers } = await import(pathToFileURL(resolve(root, 'src/data.js')));
 const ink = '#f1f7f7',
   dim = '#b2bfc5',
   green = '#9adac2',
@@ -250,12 +249,12 @@ function vault() {
     <path d="M224 85l11 11 21-23" fill="none" stroke="#85ffd5" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g></g>`;
 }
 function flagship(small) {
-  const data = projects[0].snapshot;
-  const deals = Number(data.metrics[1][0].replaceAll(',', '')).toLocaleString('en-US', {
-    notation: 'compact',
-    maximumFractionDigits: 1,
-  });
-  const values = [volume[1], [deals, 'Deals settled'], [volume[0][0], 'Traders'], volume[2]];
+  const digits = '0123456789,$K+';
+  label(digits, 0, 0, 1, ink, 'forge');
+  const font = {
+    em: fonts.forge.em,
+    widths: Object.fromEntries(Array.from(digits, (c) => [c, fonts.forge.chars[c][0]])),
+  };
   const x = small ? 22 : 40;
   const body = [
     group(small ? 8 : 438, small ? 103 : -8, small ? 0.84 : 0.94, vault()),
@@ -263,26 +262,23 @@ function flagship(small) {
     label('AutoMint', x - 2, small ? 78 : 117, small ? 43 : 62, ink, 'bold'),
     arrow(small ? 379 : 849, small ? 21 : 24),
     label('Co-founder & sole developer', x, small ? 105 : 159, small ? 17 : 21, dim),
-    label('DEC 2026', small ? 393 : 860, small ? 297 : 209, small ? 11 : 12, '#96aaa9', 'relay', 'end'),
     line(small ? 'M22 306H398' : 'M40 220H860'),
-    small
-      ? metrics(values.slice(0, 2), [22, 226], 346, 28, 14, 'start', green) +
-        metrics(values.slice(2), [22, 226], 418, 28, 14, 'start', green)
-      : metrics(values, [40, 264, 473, 660], 274, 32, 16, 'start', green),
+    '<!-- totals --><!-- /totals -->',
   ];
   save(
     'escrow' + (small ? '-mobile' : ''),
     small ? 420 : 900,
     small ? 455 : 324,
-    'AutoMint · ' + data.date + ' · ' + values.map((v) => v.join(' ')).join(' · '),
+    'AutoMint',
     body.join('\n'),
     vaultMotion,
-    vaultDefs,
+    vaultDefs + '<metadata id="forge">' + JSON.stringify(font) + '</metadata>',
     '#0c1517',
   );
 }
 flagship(false);
 flagship(true);
+publish(JSON.parse(readFileSync('scripts/totals.json', 'utf8')));
 
 function stack(small) {
   const colors = ['#69f6bc', '#7ad8ff', '#c6aeff', '#ffcb85'];
