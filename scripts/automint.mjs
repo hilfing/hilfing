@@ -112,3 +112,20 @@ export function publish(totals) {
   files.push(['README.md', readme], ['scripts/totals.json', JSON.stringify(totals, null, 2) + '\n']);
   for (const [path, content] of files) writeFileSync(path, content);
 }
+
+// Same three public counters as the portfolio's backend/stats.js.
+export function parseCounters(html) {
+  const [volume, deals, traders] = ['TOTAL VOLUME SETTLED', 'DEALS SETTLED', 'TRADERS'].map((label) => {
+    const marker = '>' + label + '</span>';
+    const index = html.indexOf(marker);
+    if (index < 0) throw Error('Missing AutoMint field');
+    const raw = html
+      .slice(index + marker.length, index + marker.length + 250)
+      .split('</div>')[0]
+      .replace(/<[^>]*>/g, '')
+      .replace(/[$,\s]/g, '');
+    if (!/^\d+$/.test(raw) || !valid(Number(raw))) throw Error('Unexpected AutoMint counter');
+    return Number(raw);
+  });
+  return { volume, deals, traders };
+}

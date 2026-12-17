@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { snapshot, render } from './automint.mjs';
+import { snapshot, render, parseCounters } from './automint.mjs';
 const checked = '2026-12-17T15:00:00Z';
 const now = Date.parse(checked);
 const feed = { checked, volume: 6900000, traders: 11122, deals: 78999 };
@@ -45,3 +45,11 @@ for (const small of [true, false])
       assert.ok(next.includes('id="' + id + '"'));
     assert.equal(render(next, totals, small), svg);
   });
+
+test('parse only the three expected AutoMint counters', () => {
+  const html =
+    '<div><span>TOTAL VOLUME SETTLED</span><strong>$6,123,456</strong></div><div><span>DEALS SETTLED</span>71,234</div><div><span>TRADERS</span>11,123</div>';
+  assert.deepEqual(parseCounters(html), { volume: 6123456, deals: 71234, traders: 11123 });
+  assert.throws(() => parseCounters(html.replace('TRADERS', 'UNKNOWN')));
+  assert.throws(() => parseCounters(html.replace('71,234', '0')));
+});
