@@ -129,3 +129,23 @@ export function parseCounters(html) {
   });
   return { volume, deals, traders };
 }
+
+// Retain one close per UTC day in case only AutoMint's public page is reachable.
+// Two closes 30 days apart give the last 30 completed days of settled volume.
+export function withCloses(totals, previous) {
+  if (totals.date < previous.date) throw Error('Older observation received');
+  const day = (offset) =>
+    new Date(Date.parse(totals.date) - offset * 86400000).toISOString().slice(0, 10);
+  const first = day(31),
+    last = day(1);
+  const closes = Object.fromEntries(
+    Object.entries(previous.closes ?? {}).filter(([date]) => date >= first && date <= last),
+  );
+  if (previous.date >= first && previous.date <= last) closes[previous.date] = previous.volume;
+  const complete = valid(closes[first]) && valid(closes[last]) && closes[last] >= closes[first];
+  return {
+    ...totals,
+    last30: totals.last30 ?? (complete ? closes[last] - closes[first] : null),
+    closes,
+  };
+}

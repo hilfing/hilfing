@@ -1,4 +1,4 @@
-import { snapshot, publish, parseCounters } from './automint.mjs';
+import { snapshot, publish, parseCounters, withCloses } from './automint.mjs';
 import { readFileSync } from 'node:fs';
 
 async function get(url, accept) {
@@ -28,6 +28,5 @@ async function refresh() {
 
 const totals = await refresh();
 const previous = JSON.parse(readFileSync('scripts/totals.json', 'utf8'));
-if (totals.date < previous.date) throw Error('Older observation received');
-publish(totals);
+publish(withCloses(totals, previous));
 console.log('AutoMint totals updated through ' + totals.date + ' UTC');
