@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="420" height="496" viewBox="0 0 420 496" role="img" aria-labelledby="title">
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="522" viewBox="0 0 420 522" role="img" aria-labelledby="title">
   <title id="title">GitHub activity through 2026-12-18 · 10758 contributions in the past year</title>
-  <rect x=".5" y=".5" width="419" height="495" rx="18" fill="#0f1619" stroke="#293a3c"/>
+  <rect x=".5" y=".5" width="419" height="521" rx="18" fill="#0f1619" stroke="#293a3c"/>
   <g font-family="system-ui, sans-serif">
     <text x="24" y="44" font-size="24" fill="#f1f7f7" font-weight="700" text-anchor="start">GitHub activity.</text>
     <text x="396" y="43" font-size="15" fill="#b2bfc5" font-weight="500" text-anchor="end">Past year</text>
@@ -63,7 +63,7 @@
 <rect x="374.9" y="245" width="5.0" height="35" rx="2" fill="#9adac2" opacity="0.75"/>
 <rect x="382.0" y="252" width="5.0" height="28" rx="2" fill="#9adac2" opacity="0.68"/>
 <rect x="389.0" y="248" width="5.0" height="32" rx="2" fill="#9adac2" opacity="0.72"/>
-    <path d="M24 293H396" stroke="#293a3c"/>
+<path d="M24 293H396" stroke="#293a3c"/>
     <text x="24" y="319" font-size="15" fill="#b2bfc5" font-weight="500" text-anchor="start">Programming languages</text>
     <text x="396" y="319" font-size="13" fill="#b2bfc5" font-weight="500" text-anchor="end">By bytes</text>
     <text x="24" y="346" font-size="15" fill="#f1f7f7" font-weight="600" text-anchor="start">TypeScript</text><rect x="223" y="337" width="110" height="6" rx="3" fill="#293a3c"/>
@@ -78,6 +78,6 @@
       <rect x="223" y="437" width="2.5" height="6" rx="3" fill="#9adac2"/><text x="396" y="446" font-size="14" fill="#b2bfc5" font-weight="500" text-anchor="end">2.3%</text>
 <text x="24" y="471" font-size="15" fill="#f1f7f7" font-weight="600" text-anchor="start">Other</text><rect x="223" y="462" width="110" height="6" rx="3" fill="#293a3c"/>
       <rect x="223" y="462" width="2.0" height="6" rx="3" fill="#9adac2"/><text x="396" y="471" font-size="14" fill="#b2bfc5" font-weight="500" text-anchor="end">1.4%</text>
-    <text x="24" y="479" font-size="13" fill="#b2bfc5" font-weight="500" text-anchor="start">HilFing + Mint-Enterprises · 2026-12-17</text>
+    <text x="24" y="502" font-size="13" fill="#b2bfc5" font-weight="500" text-anchor="start">HilFing + Mint-Enterprises · 2026-12-17</text>
   </g>
 </svg>

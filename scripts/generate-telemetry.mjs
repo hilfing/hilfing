@@ -56,7 +56,7 @@ const ivory = ['#f8f8f3', '#101b1a', '#526664', '#05644e', '#cbd5cd'];
 
 function render([bg, ink, dim, mint, line], mobile = false) {
   const width = mobile ? 420 : 900;
-  const height = mobile ? 496 : 366;
+  const height = mobile ? 522 : 398;
   const left = mobile ? 24 : 40;
   const right = width - left;
   const text = (x, y, str, size, color = ink, weight = 500, anchor = 'start') =>
@@ -87,13 +87,13 @@ function render([bg, ink, dim, mint, line], mobile = false) {
       );
     })
     .join('\n');
-  const baseline = mobile ? 280 : 331;
+  const baseline = mobile ? 280 : 366;
   const peak = Math.max(...weekly, 1);
   const chartWidth = mobile ? right - left : 435;
   const bars = weekly
     .map((n, i) => {
       const step = chartWidth / weekly.length;
-      const h = Math.max(3, Math.round((n / peak) * (mobile ? 58 : 118)));
+      const h = Math.max(3, Math.round((n / peak) * (mobile ? 58 : 153)));
       return `<rect x="${(left + i * step).toFixed(1)}" y="${baseline - h}" width="${(step - 2).toFixed(1)}" height="${h}" rx="2" fill="${mint}" opacity="${(0.38 + (0.62 * n) / peak).toFixed(2)}"/>`;
     })
     .join('\n');
@@ -112,7 +112,7 @@ ${mobile ? rule(293) : ''}
     ${text(start, mobile ? 319 : 193, 'Programming languages', 15, dim)}
     ${text(right, mobile ? 319 : 193, 'By bytes', 13, dim, 500, 'end')}
     ${languages}
-    ${text(start, mobile ? 479 : 347, 'HilFing + Mint-Enterprises · ' + asOf, 13, dim)}
+    ${text(start, mobile ? 502 : 377, 'HilFing + Mint-Enterprises · ' + asOf, 13, dim)}
   </g>
 </svg>\n`;
 }
