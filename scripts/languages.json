@@ -1,0 +1,29 @@
+{
+  "asOf": "2026-12-17",
+  "mix": [
+    {
+      "name": "TypeScript",
+      "pct": 50.3
+    },
+    {
+      "name": "Python",
+      "pct": 38.8
+    },
+    {
+      "name": "JavaScript",
+      "pct": 4.7
+    },
+    {
+      "name": "Java",
+      "pct": 2.5
+    },
+    {
+      "name": "PLpgSQL",
+      "pct": 2.3
+    },
+    {
+      "name": "Other",
+      "pct": 1.4
+    }
+  ]
+}

@@ -1,30 +1,12 @@
 #!/usr/bin/env node
-// Regenerates the Carbon, Ivory and mobile activity panels
-// from live GitHub data. Runs in CI (see .github/workflows/telemetry.yml)
-// with GH_TOKEN set.
-
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { github, refreshLanguages } from './languages.mjs';
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const LOGIN = 'hilfing';
-const TOKEN = process.env.GH_TOKEN;
-if (!TOKEN) {
-  console.error('GH_TOKEN is required');
-  process.exit(1);
-}
-
 const QUERY = `query {
   user(login: "${LOGIN}") {
-    repositories(first: 100, ownerAffiliations: OWNER, privacy: PUBLIC, isFork: false) {
-      totalCount
-      nodes {
-        stargazerCount
-        languages(first: 6, orderBy: { field: SIZE, direction: DESC }) {
-          edges { size node { name } }
-        }
-      }
-    }
     contributionsCollection {
       contributionCalendar {
         totalContributions
@@ -34,29 +16,12 @@ const QUERY = `query {
   }
 }`;
 
-const res = await fetch('https://api.github.com/graphql', {
-  method: 'POST',
-  headers: {
-    Authorization: `bearer ${TOKEN}`,
-    'Content-Type': 'application/json',
-    'User-Agent': `${LOGIN}-telemetry`,
-  },
-  body: JSON.stringify({ query: QUERY }),
-});
-const json = await res.json();
-if (!json.data?.user) {
-  console.error('GraphQL error:', JSON.stringify(json.errors ?? json).slice(0, 500));
-  process.exit(1);
-}
-
-const user = json.data.user;
-const calendar = user.contributionsCollection.contributionCalendar;
+const calendar = github(QUERY).user.contributionsCollection.contributionCalendar;
 const days = calendar.weeks.flatMap((w) => w.contributionDays);
 
 // -- stats ------------------------------------------------------------------
 const totalContribs = calendar.totalContributions;
-const stars = user.repositories.nodes.reduce((s, r) => s + r.stargazerCount, 0);
-const repoCount = user.repositories.totalCount;
+const active = days.filter((day) => day.contributionCount > 0).length;
 
 // streaks (current streak may still be alive if today has no commits yet)
 let longest = 0;
@@ -73,18 +38,11 @@ for (let i = days.length - 1; i >= 0; i--) {
   else break;
 }
 
-// top languages by aggregated byte size
-const langBytes = new Map();
-for (const repo of user.repositories.nodes) {
-  for (const edge of repo.languages.edges) {
-    langBytes.set(edge.node.name, (langBytes.get(edge.node.name) ?? 0) + edge.size);
-  }
-}
-const langTotal = [...langBytes.values()].reduce((a, b) => a + b, 0) || 1;
-const topLangs = [...langBytes.entries()]
-  .sort((a, b) => b[1] - a[1])
-  .slice(0, 5)
-  .map(([name, bytes]) => ({ name, pct: (bytes / langTotal) * 100 }));
+// The standard Actions token cannot read private org repos. Never replace the
+// verified mix with the public subset when refreshing the activity calendar.
+const { asOf, mix: topLangs } = process.argv.includes('--languages')
+  ? refreshLanguages()
+  : JSON.parse(readFileSync(new URL('./languages.json', import.meta.url), 'utf8'));
 
 // weekly activity wave
 const weekly = calendar.weeks.map((w) =>
@@ -98,29 +56,29 @@ const ivory = ['#f8f8f3', '#101b1a', '#526664', '#05644e', '#cbd5cd'];
 
 function render([bg, ink, dim, mint, line], mobile = false) {
   const width = mobile ? 420 : 900;
-  const height = mobile ? 442 : 316;
+  const height = mobile ? 496 : 366;
   const left = mobile ? 24 : 40;
   const right = width - left;
   const text = (x, y, str, size, color = ink, weight = 500, anchor = 'start') =>
     `<text x="${x}" y="${y}" font-size="${size}" fill="${color}" font-weight="${weight}" text-anchor="${anchor}">${esc(str)}</text>`;
   const stats = [
     [totalContribs.toLocaleString('en-US'), 'Contributions'],
-    [repoCount, 'Public repos'],
-    [stars, 'Stars'],
-    [current + ' / ' + longest, 'Streak · current / best (days)'],
+    [active, 'Active days'],
+    [current, 'Current streak (days)'],
+    [longest, 'Best streak (days)'],
   ];
   const values = stats
     .map(([n, name], i) => {
-      const x = (mobile ? [left, 210, left, 210] : [left, 268, 463, 632])[i];
+      const x = (mobile ? [left, 210, left, 210] : [left, 244, 442, 687])[i];
       const y = (mobile ? 89 : 119) + (mobile && i >= 2 ? 62 : 0);
       return text(x, y, n, mobile ? 25 : 31, mint, 700) + text(x, y + 22, name, mobile ? 13.5 : 16, dim);
     })
     .join('\n');
 
-  const start = mobile ? left : 562;
+  const start = mobile ? left : 531;
   const languages = topLangs
     .map(({ name, pct }, i) => {
-      const y = (mobile ? 315 : 193) + i * 25;
+      const y = (mobile ? 346 : 222) + i * 25;
       return (
         text(start, y, name, 15, ink, 600) +
         `<rect x="${right - 173}" y="${y - 9}" width="110" height="6" rx="3" fill="${line}"/>
@@ -129,13 +87,13 @@ function render([bg, ink, dim, mint, line], mobile = false) {
       );
     })
     .join('\n');
-  const baseline = mobile ? 280 : 291;
+  const baseline = mobile ? 280 : 331;
   const peak = Math.max(...weekly, 1);
-  const chartWidth = mobile ? right - left : 461;
+  const chartWidth = mobile ? right - left : 435;
   const bars = weekly
     .map((n, i) => {
       const step = chartWidth / weekly.length;
-      const h = Math.max(3, Math.round((n / peak) * (mobile ? 58 : 83)));
+      const h = Math.max(3, Math.round((n / peak) * (mobile ? 58 : 118)));
       return `<rect x="${(left + i * step).toFixed(1)}" y="${baseline - h}" width="${(step - 2).toFixed(1)}" height="${h}" rx="2" fill="${mint}" opacity="${(0.38 + (0.62 * n) / peak).toFixed(2)}"/>`;
     })
     .join('\n');
@@ -150,7 +108,11 @@ function render([bg, ink, dim, mint, line], mobile = false) {
     ${rule(mobile ? 191 : 164)}
     ${text(left, mobile ? 215 : 193, 'Weekly contributions', 15, dim)}
     ${bars}
-    ${mobile ? rule(293) : ''}${languages}
+${mobile ? rule(293) : ''}
+    ${text(start, mobile ? 319 : 193, 'Programming languages', 15, dim)}
+    ${text(right, mobile ? 319 : 193, 'By bytes', 13, dim, 500, 'end')}
+    ${languages}
+    ${text(start, mobile ? 479 : 347, 'HilFing + Mint-Enterprises · ' + asOf, 13, dim)}
   </g>
 </svg>\n`;
 }

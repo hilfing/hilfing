@@ -54,7 +54,7 @@ For project enquiries, email [contact@hilfing.dev](mailto:contact@hilfing.dev).
 
 <p>
   <picture><source media="(max-width: 960px)" srcset="assets/telemetry-mobile.svg">
-    <source media="(prefers-color-scheme: light)" srcset="assets/telemetry-light.svg"><img src="assets/telemetry.svg" width="100%" alt="GitHub activity over the past year, public repositories, stars, contribution streaks and languages. Updated daily."></picture>
+    <source media="(prefers-color-scheme: light)" srcset="assets/telemetry-light.svg"><img src="assets/telemetry.svg" width="100%" alt="Contributions, active days and streaks over the past year. Programming languages by code size across HilFing and Mint-Enterprises, excluding forks, markup and styles."></picture>
 </p>
 
 <p align="center">
