@@ -8,10 +8,10 @@
 </p>
 
 <p align="center">
-  <a href="https://hilfing.dev/"><img src="assets/link-portfolio.svg" alt="Portfolio"></a>
-  <a href="mailto:contact@hilfing.dev"><img src="assets/link-email.svg" alt="Email"></a>
-  <a href="https://t.me/hilfing"><img src="assets/link-telegram.svg" alt="Telegram"></a>
-  <a href="https://discord.com/users/1500529850652430426"><img src="assets/link-discord.svg" alt="Discord"></a>
+  <a href="https://hilfing.dev/"><img src="assets/link-portfolio.svg" width="115" alt="Portfolio"></a>
+  <a href="mailto:contact@hilfing.dev"><img src="assets/link-email.svg" width="115" alt="Email"></a>
+  <a href="https://t.me/hilfing"><img src="assets/link-telegram.svg" width="115" alt="Telegram"></a>
+  <a href="https://discord.com/users/1500529850652430426"><img src="assets/link-discord.svg" width="115" alt="Discord"></a>
 </p>
 
 I build marketplaces, payment systems and automation in **TypeScript and Python**. I design interfaces in React, write the APIs behind them and run the servers after launch.
@@ -35,13 +35,13 @@ I also built **[MintMP](https://automint.online/mintmp)**, a free, open marketpl
 
 ## Selected work
 
-<a href="https://hilfing.dev/work/equityexch.html"><img src="assets/mark-equityexch.svg" width="26" align="center" alt=""> &nbsp;<strong>EquityExch ↗</strong></a> · [Visit the exchange](https://equityexch.com)<br>I built and maintained a peer-to-peer crypto–fiat exchange with automated settlement, exchanger deposit tracking, owner fees and AI-assisted ticket review.
+<a href="https://hilfing.dev/work/equityexch.html"><img src="assets/mark-equityexch.svg" width="26" align="center" alt=""> &nbsp;<strong>EquityExch</strong></a> · [Visit the exchange](https://equityexch.com)<br>I built and maintained a peer-to-peer crypto–fiat exchange with automated settlement, exchanger deposit tracking, owner fees and AI-assisted ticket review.
 
-<a href="https://hilfing.dev/work/urbanflow.html"><img src="assets/mark-urbanflow.svg" width="26" align="center" alt=""> &nbsp;<strong>UrbanFlow ↗</strong></a> · [Source](https://github.com/hilfing/UrbanFlow)<br>My traffic signal prototype uses GPS and TensorFlow to predict which intersection an ambulance will reach next and when to give it priority.
+<a href="https://hilfing.dev/work/urbanflow.html"><img src="assets/mark-urbanflow.svg" width="26" align="center" alt=""> &nbsp;<strong>UrbanFlow</strong></a> · [Source](https://github.com/hilfing/UrbanFlow)<br>My traffic signal prototype uses GPS and TensorFlow to predict which intersection an ambulance will reach next and when to give it priority.
 
-<a href="https://hilfing.dev/work/jarvisai.html"><img src="assets/mark-jarvisai.svg" width="26" align="center" alt=""> &nbsp;<strong>JarvisAI ↗</strong></a> · [Original](https://github.com/hilfing/JarvisAI) · [V2](https://github.com/hilfing/Jarvis_V2_Console)<br>After four releases of my Python assistant, I moved the interface into a C# desktop client. The Python server handles commands and conversations.
+<a href="https://hilfing.dev/work/jarvisai.html"><img src="assets/mark-jarvisai.svg" width="26" align="center" alt=""> &nbsp;<strong>JarvisAI</strong></a> · [Original](https://github.com/hilfing/JarvisAI) · [V2](https://github.com/hilfing/Jarvis_V2_Console)<br>After four releases of my Python assistant, I moved the interface into a C# desktop client. The Python server handles commands and conversations.
 
-<a href="https://hilfing.dev/work/hylist.html"><img src="assets/mark-hylist.svg" width="26" align="center" alt=""> &nbsp;<strong>Hylist ↗</strong></a> · Retired<br>I worked on the reporting API and pattern matching for Hylist. It processed **2,300+ reports** and identified **1,600+ scammers** across gaming and Web3 marketplaces.
+<a href="https://hilfing.dev/work/hylist.html"><img src="assets/mark-hylist.svg" width="26" align="center" alt=""> &nbsp;<strong>Hylist</strong></a> · Retired<br>I worked on the reporting API and pattern matching for Hylist. It processed **2,300+ reports** and identified **1,600+ scammers** across gaming and Web3 marketplaces.
 
 <p>
   <a href="https://hilfing.dev/#stack">
