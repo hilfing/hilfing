@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="126" height="82" viewBox="0 0 126 82" role="img" aria-labelledby="title">
+<title id="title">MintMP · Free, open marketplace</title>
+
+<defs>
+<clipPath id="panel"><rect width="126" height="82" rx="10"/></clipPath>
+
+<path id="bb77" d="M140 0V1440H384L860 484L1336 1440H1580V0H1326V860L908 0H812L394 860V0Z"/>
+<path id="bb105" d="M160 1230V1470H432V1230ZM160 0V1080H432V0Z"/>
+<path id="bb110" d="M876 0V510Q876 547 872 604Q868 662 847 720Q826 778 778 817Q731 856 644 856Q609 856 569 845Q529 834 494 802Q459 771 436 710Q414 649 414 548L258 622Q258 750 310 862Q362 974 466 1043Q571 1112 730 1112Q857 1112 937 1069Q1017 1026 1062 960Q1106 894 1125 822Q1144 751 1148 692Q1152 633 1152 606V0ZM138 0V1080H380V722H414V0Z"/>
+<path id="bb116" d="M788 0Q676 -21 568 -18Q461 -16 376 20Q292 55 248 134Q208 208 206 284Q204 361 204 458V1380H476V474Q476 411 478 360Q479 310 498 280Q534 223 613 218Q692 213 788 226ZM20 870V1080H788V870Z"/>
+<path id="bb80" d="M140 0V1440H748Q769 1440 804 1438Q840 1437 868 1432Q997 1412 1080 1347Q1162 1282 1201 1184Q1240 1085 1240 964Q1240 843 1200 744Q1161 646 1078 581Q996 516 868 496Q840 492 804 490Q768 488 748 488H412V0ZM412 742H736Q757 742 782 744Q807 746 828 752Q883 767 913 802Q943 838 954 882Q966 925 966 964Q966 1003 954 1046Q943 1090 913 1126Q883 1161 828 1176Q807 1182 782 1184Q757 1186 736 1186H412Z"/>
+</defs>
+<g clip-path="url(#panel)">
+<rect width="126" height="82" fill="#101b1c"/>
+<g transform="translate(48 14) scale(0.89)"><path d="M3 13 6 4H26L29 13Q26 19 21 14Q16 19 11 14Q6 19 3 13ZM6 17V28H26V17M12 28V21H20V28" fill="none" stroke="#9adac2" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"/></g>
+<g transform="translate(35.032 65) scale(0.008 -0.008)" fill="#f1f7f7"><use x="0" xlink:href="#bb77"/><use x="1620" xlink:href="#bb105"/><use x="2112" xlink:href="#bb110"/><use x="3284" xlink:href="#bb116"/><use x="4072" xlink:href="#bb77"/><use x="5692" xlink:href="#bb80"/></g>
+
+<g transform="translate(106 11) scale(0.56)"><g transform="translate(0 0) scale(1)"><path d="M1 14 14 1M1 1H14V14" fill="none" stroke="#9adac2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+</g>
+<rect x=".5" y=".5" width="125" height="81" rx="10" stroke="#2c4342" fill="none"/>
+</svg>

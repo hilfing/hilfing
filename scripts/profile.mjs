@@ -2,7 +2,8 @@
 // Uses the portfolio checkout with npm dependencies installed, Python + fonttools[woff].
 // GitHub loads SVGs as images, so the display type needs self-contained outlines.
 import { execFileSync } from 'node:child_process';
-import { writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -106,7 +107,7 @@ const heroMotion = `
 `;
 function hero(small) {
   const w = small ? 420 : 900,
-    h = small ? 238 : 306;
+    h = small ? 293 : 348;
   const x = small ? 22 : 40,
     y = small ? 33 : 44;
   const mark = `<g fill="#fafaf7"><path d="${shoulder} ${foot}"/><path transform="rotate(180 50 50)" d="${shoulder} ${foot}"/></g>
@@ -140,11 +141,25 @@ function hero(small) {
       ink,
       'body',
     ),
-    line(`M${x} ${small ? 153 : 211}H${w - x}`),
+    ...(small
+      ? [
+          label('I build marketplaces, payments and automation', x, 166, 15.8, dim),
+          label('in TypeScript and Python.', x, 189, 15.8, dim),
+        ]
+      : [
+          label(
+            'I build marketplaces, payment systems and automation in TypeScript and Python.',
+            x,
+            222,
+            18,
+            dim,
+          ),
+        ]),
+    line(`M${x} ${small ? 208 : 253}H${w - x}`),
     metrics(
       experience.map(([n], i) => [n, ['Years building', 'Projects delivered', 'Clients worldwide'][i]]),
       small ? [22, 133, 277] : [40, 314, 602],
-      small ? 193 : 259,
+      small ? 248 : 301,
       small ? 26 : 33,
       small ? 12.6 : 16,
       'start',
@@ -248,6 +263,7 @@ function flagship(small) {
     label('AutoMint', x - 2, small ? 78 : 117, small ? 43 : 62, ink, 'bold'),
     arrow(small ? 379 : 849, small ? 21 : 24),
     label('Co-founder & sole developer', x, small ? 105 : 159, small ? 17 : 21, dim),
+    label('DEC 2026', small ? 393 : 860, small ? 297 : 209, small ? 11 : 12, '#96aaa9', 'relay', 'end'),
     line(small ? 'M22 306H398' : 'M40 220H860'),
     small
       ? metrics(values.slice(0, 2), [22, 226], 346, 28, 14, 'start', green) +
@@ -353,29 +369,228 @@ for (const [name, icon] of Object.entries(icons)) {
   );
 }
 
-const symbols = {
-  equityexch: [mint, 'M5 11H27l-5-5m5 15H5l5 5'],
-  urbanflow: [
-    '#81d6ff',
-    'M11 23a3 3 0 1 1-6 0 3 3 0 1 1 6 0M11 23h12a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h12M27 9a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
-  ],
-  jarvisai: ['#c6aeff', 'M6 14v4m5-9v14m5-18v22m5-16v10m5-7v4'],
-  hylist: [
-    '#ffcb85',
-    'M6 15a10 10 0 1 1 20 0v5M9 23q1-2 1-8a6 6 0 1 1 12 0q0 6-1 10M12 26q2-4 2-11a2 2 0 1 1 4 0q0 8-2 12',
-  ],
+// Render the portfolio's React covers at build time. The resulting SVGs
+// have no external scripts, stylesheets or font requests.
+const fromSite = createRequire(resolve(root, 'package.json'));
+const { createElement } = fromSite('react');
+const { renderToStaticMarkup } = fromSite('react-dom/server');
+const jsx = readFileSync(resolve(root, 'src/Artwork.jsx'), 'utf8');
+const { code } = fromSite('esbuild').transformSync(jsx, { loader: 'jsx', format: 'esm' });
+const imports =
+  'import React from ' + JSON.stringify(pathToFileURL(fromSite.resolve('react')).href) + ';';
+const { default: Artwork } = await import(
+  'data:text/javascript;base64,' + Buffer.from(imports + code).toString('base64')
+);
+
+const cards = {
+  equityexch: {
+    ink: '#83e5ce',
+    wash: '#18584c',
+    category: 'CLIENT WORK',
+    caption: [
+      'Peer-to-peer crypto and fiat exchange with',
+      'automated settlement and AI ticket review.',
+    ],
+    short: ['P2P crypto and', 'fiat exchange'],
+    motion: `.token{animation:lift 4.8s ease-in-out infinite alternate}.token1{animation-delay:-4.8s}
+    @keyframes lift{0%{transform:translateY(8px)}100%{transform:translateY(-9px)}}`,
+  },
+  urbanflow: {
+    ink: '#84cff7',
+    wash: '#173e59',
+    category: 'RESEARCH',
+    caption: ['Uses GPS and TensorFlow to give ambulances', 'priority at the next traffic light.'],
+    short: ['Emergency vehicle', 'signal priority'],
+    motion: `.enRoute{animation:drive 9s linear infinite}
+    @keyframes drive{0%{transform:translate(-264px,37px);opacity:0}5%,90%{opacity:1}32%{transform:translate(-63px,37px)}44%{transform:translate(-63px,-35px)}66%{transform:translate(71px,-35px)}78%{transform:translate(71px,-107px)}98%,100%{transform:translate(205px,-107px);opacity:0}}`,
+  },
+  jarvisai: {
+    ink: '#c2abff',
+    wash: '#452970',
+    category: 'PERSONAL',
+    caption: ['A desktop assistant built in Python. In V2,', 'I moved the interface to a C# client.'],
+    short: ['C# desktop client,', 'Python assistant'],
+    motion: `.voiceBar{transform-box:fill-box;transform-origin:center;animation:voice 1.7s calc(var(--k)*-.29s) ease-in-out alternate infinite}
+    @keyframes voice{0%,10%{transform:scaleY(.26)}68%{transform:scaleY(.8)}100%{transform:scaleY(1)}}`,
+  },
+  hylist: {
+    ink: '#ffbe7e',
+    wash: '#653910',
+    category: 'ARCHIVE',
+    caption: [
+      'Fraud reporting for gaming marketplaces.',
+      '2,300+ reports helped identify 1,600+ scammers.',
+    ],
+    short: ['Fraud detection', '2,300+ reports'],
+    motion: `.beacon{transform-box:fill-box;transform-origin:center;animation:scan 4s calc(var(--k)*-.04s) ease-out infinite}
+    @keyframes scan{0%{opacity:0;transform:scale(.4)}30%{opacity:.85}70%,100%{opacity:0;transform:scale(1.7)}}`,
+  },
 };
-for (const [name, [color, d]] of Object.entries(symbols)) {
+
+function cover({ id, name }, small) {
+  const card = cards[id];
+  const w = small ? 190 : 440,
+    h = small ? 196 : 302;
+  const banner = small ? 97 : 158,
+    x = small ? 14 : 23;
+  // Retain the aspect ratio of the tokens while widening the surrounding flow lines.
+  const scale = round((w * 320) / (600 * banner));
+  const coinScale = Math.min(1, 1.25 / scale);
+
+  const art = renderToStaticMarkup(createElement(Artwork, { id }))
+    .replace(/^<svg[^>]*>|<\/svg>$/g, '')
+    .replace(
+      /<g transform="translate\((189|411) (191|129)\)"><g class="token/g,
+      (_, cx, cy) =>
+        `<g transform="translate(${cx} ${Number(cy) + 10}) scale(${round(coinScale)} ${round(scale * coinScale)})"><g class="token`,
+    )
+    .replace('class="enRoute"', 'class="enRoute" transform="translate(-130 37)"')
+    .replace(/(\d+\.\d{3})\d+/g, '$1');
+  const defs = `
+    <clipPath id="illustration"><rect width="${w}" height="${banner}"/></clipPath>
+    <radialGradient id="glow" r=".72"><stop stop-color="${card.wash}"/><stop offset="1" stop-color="#0b1317"/></radialGradient>
+    <pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="${card.ink}" stroke-opacity=".09"/></pattern>`;
+  const viewport = id === 'urbanflow' ? '0 -6 600 368' : '0 0 600 320';
+  const aspect = id === 'hylist' || id === 'jarvisai' ? 'xMidYMid slice' : 'none';
+  const copy = small ? card.short : card.caption;
+  const body = [
+    `<g clip-path="url(#illustration)"><rect width="${w}" height="${banner}" fill="url(#glow)"/><rect width="${w}" height="${banner}" fill="url(#grid)"/>
+    <svg width="${w}" height="${banner}" viewBox="${viewport}" preserveAspectRatio="${aspect}" color="${card.ink}">${art}</svg></g>`,
+    line('M0 ' + banner + 'H' + w, '#354344'),
+    small ? '' : label(card.category, x, 186, 13, card.ink, 'relay'),
+    label(name, x, small ? 128 : 222, small ? 23 : 33, ink, 'bold'),
+    group(
+      w - (small ? 29 : 42),
+      small ? 114 : 202,
+      small ? 0.77 : 1,
+      arrow(0, 0).replace(green, card.ink),
+    ),
+    ...copy.map((s, i) => label(s, x, small ? 155 + i * 21 : 255 + i * 24, small ? 15.6 : 17, dim)),
+  ];
   save(
-    'mark-' + name,
-    32,
-    32,
-    name,
-    `<path d="${d}" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+    'work-' + id + (small ? '-mobile' : ''),
+    w,
+    h,
+    name + ' · ' + card.caption.join(' '),
+    body.join('\n'),
+    card.motion,
+    defs,
+    '#0f1619',
+    '#28383a',
+    small ? 10 : 17,
+  );
+}
+for (const p of projects.filter((p) => cards[p.id])) {
+  cover(p, false);
+  cover(p, true);
+}
+const products = [
+  [
+    'escrow',
+    'Crypto escrow',
+    'A wallet for every deal',
+    'M5 10H27V26H5ZM10 10V7a6 6 0 0 1 12 0v3M16 16v5',
+  ],
+  [
+    'market',
+    'MintMP',
+    'Free, open marketplace',
+    'M3 13 6 4H26L29 13Q26 19 21 14Q16 19 11 14Q6 19 3 13ZM6 17V28H26V17M12 28V21H20V28',
+  ],
+  [
+    'secure',
+    'Mint Secure',
+    'Minecraft account transfers',
+    'M16 2 27 6V15Q27 24 16 30Q5 24 5 15V6ZM11 15l4 4 7-8',
+  ],
+];
+for (const [id, name, caption, icon] of products) {
+  for (const small of [false, true]) {
+    const width = small ? 126 : 292;
+    const body = [
+      group(
+        small ? 48 : 18,
+        small ? 14 : 28,
+        small ? 0.89 : 0.95,
+        `<path d="${icon}" fill="none" stroke="${green}" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"/>`,
+      ),
+      label(
+        name,
+        small ? 63 : 62,
+        small ? 65 : 39,
+        small ? 16 : 20,
+        ink,
+        'bold',
+        small ? 'middle' : 'start',
+      ),
+      small ? '' : label(caption, 62, 64, 15.2, dim),
+      group(small ? 106 : 263, small ? 11 : 19, small ? 0.56 : 0.8, arrow(0, 0)),
+    ];
+    save(
+      'product-' + id + (small ? '-mobile' : ''),
+      width,
+      small ? 82 : 90,
+      name + ' · ' + caption,
+      body.join('\n'),
+      '',
+      '',
+      '#101b1c',
+      '#2c4342',
+      small ? 10 : 14,
+    );
+  }
+}
+
+function galleryHeader(small) {
+  const width = small ? 420 : 900;
+  const body = [
+    kicker('CASE STUDIES', small ? 19 : 28, small ? 28 : 35, small ? 12 : 14),
+    label('Selected work.', small ? 18 : 27, small ? 64 : 80, small ? 27 : 38, ink, 'bold'),
+    group(
+      small ? 257 : 663,
+      small ? 21 : 29,
+      small ? 0.83 : 1.05,
+      `
+      <rect width="177" height="50" rx="10" fill="${green}"/>
+      <path d="M20 17 32 25 20 33Z" stroke="#0c211b" stroke-linejoin="round" stroke-width="2" fill="none"/>
+      ${label('Try all 7 demos', 44, 31, 17, '#0c211b', 'bold')}`,
+    ),
+  ];
+  save(
+    'demos' + (small ? '-mobile' : ''),
+    width,
+    small ? 87 : 110,
+    'Selected work · Try all seven demos in the playground',
+    body.join('\n'),
+  );
+}
+galleryHeader(false);
+galleryHeader(true);
+
+for (const [id, title] of [
+  ['brief', 'Start a project'],
+  ['resume', 'Résumé PDF'],
+]) {
+  const primary = id === 'brief',
+    fg = primary ? '#0a1f18' : ink;
+  const body =
+    label(title, 20, 31, 17, fg, 'bold') +
+    group(
+      151,
+      16,
+      0.92,
+      primary ? arrow(0, 0).replace(green, fg) : line('M8 0V13L2 7M8 13 14 7M0 17H16', green, 2),
+    );
+  save(
+    'link-' + id,
+    185,
+    49,
+    title,
+    body,
     '',
     '',
-    '#0f191c',
-    '#283836',
-    8,
+    primary ? green : '#101718',
+    primary ? green : '#334648',
+    10,
   );
 }
