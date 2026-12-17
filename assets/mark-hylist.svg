@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="32" height="32" viewBox="0 0 32 32" role="img" aria-labelledby="title">
+<title id="title">hylist</title>
+
+<defs>
+<clipPath id="panel"><rect width="32" height="32" rx="8"/></clipPath>
+
+
+</defs>
+<g clip-path="url(#panel)">
+<rect width="32" height="32" fill="#0f191c"/>
+<path d="M6 15a10 10 0 1 1 20 0v5M9 23q1-2 1-8a6 6 0 1 1 12 0q0 6-1 10M12 26q2-4 2-11a2 2 0 1 1 4 0q0 8-2 12" stroke="#ffcb85" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</g>
+<rect x=".5" y=".5" width="31" height="31" rx="8" stroke="#283836" fill="none"/>
+</svg>

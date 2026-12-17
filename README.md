@@ -1,94 +1,63 @@
-<div align="center">
-  <a href="https://hilfing.dev">
-    <img src="assets/carbon.svg" width="100%" alt="HilFing — full-stack developer and co-founder of AutoMint" />
+<p>
+  <a href="https://hilfing.dev/">
+    <picture>
+      <source media="(max-width: 700px)" srcset="assets/identity-mobile.svg">
+      <img src="assets/identity.svg" width="100%" alt="HilFing — full-stack developer and co-founder of AutoMint. Available for work, UTC. 4+ years, 150+ projects, 120+ clients worldwide.">
+    </picture>
   </a>
-</div>
-
-<p align="center">
-  <a href="https://hilfing.dev"><img src="assets/portfolio.svg" alt="Portfolio" /></a>
-  <a href="mailto:contact@hilfing.dev"><img src="assets/email.svg" alt="Email" /></a>
-  <a href="https://t.me/hilfing"><img src="assets/telegram.svg" alt="Telegram" /></a>
-  <a href="https://discord.com/users/1500529850652430426"><img src="assets/discord.svg" alt="Discord" /></a>
 </p>
 
 <p align="center">
-  I’m <strong>HilFing</strong>, a full-stack developer with <strong>4+ years of experience</strong>.<br>
-  I build web apps in TypeScript and Python, from React interfaces and APIs to production deployments.<br>
-  My projects range from an open-source AI assistant to <strong>AutoMint</strong>, a crypto marketplace I co-founded and built solo.
+  <a href="https://hilfing.dev/"><img src="assets/link-portfolio.svg" alt="Portfolio"></a>
+  <a href="mailto:contact@hilfing.dev"><img src="assets/link-email.svg" alt="Email"></a>
+  <a href="https://t.me/hilfing"><img src="assets/link-telegram.svg" alt="Telegram"></a>
+  <a href="https://discord.com/users/1500529850652430426"><img src="assets/link-discord.svg" alt="Discord"></a>
 </p>
 
-## Projects
+I build marketplaces, payment systems and automation in **TypeScript and Python**. I design interfaces in React, write the APIs behind them and run the servers after launch.
 
-<table>
-  <tr>
-    <td colspan="2">
-      <a href="https://automint.online">
-        <picture>
-          <source media="(max-width: 700px)" srcset="assets/automint-stats.svg">
-          <img src="assets/automint-stats-wide.svg" width="100%" alt="AutoMint — nearly 12,000 users, $6.4M total transaction volume, $400K+ monthly volume">
-        </picture>
-      </a>
-      <p>I co-founded <a href="https://automint.online"><strong>AutoMint</strong></a>, a crypto marketplace. As its sole developer, I built the live trading interface, escrow system and fraud checks. I also run the servers.</p>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://github.com/hilfing/JarvisAI"><picture><source media="(max-width: 700px)" srcset="assets/jarvisai-compact.svg"><img src="assets/jarvisai.svg" width="100%" alt="JarvisAI"></picture></a>
-      <p>An open-source Python assistant. For <a href="https://github.com/hilfing/Jarvis_V2_Console">Jarvis V2</a>, I built a C# client that talks to a Python server.</p>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://github.com/hilfing/UrbanFlow"><picture><source media="(max-width: 700px)" srcset="assets/urbanflow-compact.svg"><img src="assets/urbanflow.svg" width="100%" alt="UrbanFlow"></picture></a>
-      <p>A traffic light prototype that uses GPS and TensorFlow to prioritise emergency vehicles.</p>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://equityexch.com"><picture><source media="(max-width: 700px)" srcset="assets/equityexch-compact.svg"><img src="assets/equityexch.svg" width="100%" alt="EquityExch"></picture></a>
-      <p>A trading platform I built with Next.js and FastAPI. It supports Solana and Litecoin wallets.</p>
-    </td>
-    <td width="50%" valign="top">
-      <picture><source media="(max-width: 700px)" srcset="assets/hylist-compact.svg"><img src="assets/hylist.svg" width="100%" alt="Hylist"></picture>
-      <p>A tool for reporting and investigating scams in gaming and Web3 marketplaces. Now retired.</p>
-    </td>
-  </tr>
-</table>
+Most of my code is private, so I built a [playground](https://hilfing.dev/playground.html) where you can try the systems with sample data. Try changing a fee after both sides agree on a quote, or give an ambulance priority at the next intersection.
 
-<details>
-  <summary>Project stats</summary>
+<p>
+  <a href="https://hilfing.dev/work/automint.html">
+    <picture>
+      <source media="(max-width: 700px)" srcset="assets/escrow-mobile.svg">
+      <img src="assets/escrow.svg" width="100%" alt="AutoMint — co-founder and sole developer since 2024. $6.4M settled across 71.5K deals, 11.9K traders, $400K+ monthly volume.">
+    </picture>
+  </a>
+</p>
 
-- **AutoMint** has nearly **12,000 users** and has processed **$6.4M** in transactions to date. Monthly volume is **$400K+**.
-- **Hylist** processed 2,300+ reports and identified 1,600+ scammers before it closed.
-- **Client work** spans 150+ projects for 120+ clients over 4+ years.
+At **[AutoMint](https://automint.online)**, I built automated crypto escrow around a dedicated wallet for each deal. Buyers and sellers can track the deposit in real time. When both confirm delivery, the server releases the funds.
 
-</details>
+I also built **[MintMP](https://automint.online/mintmp)**, a free, open marketplace, and **[Mint Secure](https://automint.online/changelogs/4.16.0)** for managing and transferring Minecraft accounts.
 
-## Tech stack
+[Try the escrow demo ↗](https://hilfing.dev/playground.html?try=escrow) · [See live totals ↗](https://hilfing.dev/#automint) · <sub>December 2026 snapshot</sub>
 
-<table>
-  <tr>
-    <td width="172"><img src="assets/web.svg" width="26" align="middle" alt="">&nbsp;<strong>Frontend</strong></td>
-    <td width="708"><code>TypeScript</code> <code>React</code> <code>Next.js</code></td>
-  </tr>
-  <tr>
-    <td width="172"><img src="assets/api.svg" width="26" align="middle" alt="">&nbsp;<strong>Backend</strong></td>
-    <td width="708"><code>Node.js</code> <code>Socket.IO</code> <code>Python</code> <code>FastAPI</code></td>
-  </tr>
-  <tr>
-    <td width="172"><img src="assets/data.svg" width="26" align="middle" alt="">&nbsp;<strong>Data</strong></td>
-    <td width="708"><code>PostgreSQL</code> <code>Prisma</code> <code>Redis</code> <code>MongoDB</code></td>
-  </tr>
-  <tr>
-    <td width="172"><img src="assets/ops.svg" width="26" align="middle" alt="">&nbsp;<strong>Operations</strong></td>
-    <td width="708"><code>Linux</code> <code>Docker</code> <code>Nginx</code> <code>GitHub Actions</code> <code>Sentry</code></td>
-  </tr>
-</table>
+## Selected work
 
-## GitHub activity
+<a href="https://hilfing.dev/work/equityexch.html"><img src="assets/mark-equityexch.svg" width="26" align="center" alt=""> &nbsp;<strong>EquityExch ↗</strong></a> · [Visit the exchange](https://equityexch.com)<br>I built and maintained a peer-to-peer crypto–fiat exchange with automated settlement, exchanger deposit tracking, owner fees and AI-assisted ticket review.
 
-<div align="center">
+<a href="https://hilfing.dev/work/urbanflow.html"><img src="assets/mark-urbanflow.svg" width="26" align="center" alt=""> &nbsp;<strong>UrbanFlow ↗</strong></a> · [Source](https://github.com/hilfing/UrbanFlow)<br>My traffic signal prototype uses GPS and TensorFlow to predict which intersection an ambulance will reach next and when to give it priority.
+
+<a href="https://hilfing.dev/work/jarvisai.html"><img src="assets/mark-jarvisai.svg" width="26" align="center" alt=""> &nbsp;<strong>JarvisAI ↗</strong></a> · [Original](https://github.com/hilfing/JarvisAI) · [V2](https://github.com/hilfing/Jarvis_V2_Console)<br>After four releases of my Python assistant, I moved the interface into a C# desktop client. The Python server handles commands and conversations.
+
+<a href="https://hilfing.dev/work/hylist.html"><img src="assets/mark-hylist.svg" width="26" align="center" alt=""> &nbsp;<strong>Hylist ↗</strong></a> · Retired<br>I worked on the reporting API and pattern matching for Hylist. It processed **2,300+ reports** and identified **1,600+ scammers** across gaming and Web3 marketplaces.
+
+<p>
+  <a href="https://hilfing.dev/#stack">
+    <picture>
+      <source media="(max-width: 700px)" srcset="assets/layers-mobile.svg">
+      <img src="assets/layers.svg" width="100%" alt="My stack — React, Next.js, TypeScript, Node.js, Python, FastAPI, Socket.IO, PostgreSQL, Prisma, Redis, MongoDB, Linux, Docker, Nginx, GitHub Actions and Sentry.">
+    </picture>
+  </a>
+</p>
+
+<p>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/telemetry.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/telemetry-light.svg" />
-    <img src="assets/telemetry.svg" width="100%" alt="GitHub telemetry — contributions, stars, streak, top languages, weekly activity wave" />
+    <source media="(max-width: 700px)" srcset="assets/telemetry-mobile.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/telemetry-light.svg">
+    <img src="assets/telemetry.svg" width="100%" alt="GitHub activity over the past year, public repositories, stars, contribution streaks and languages. Updated daily.">
   </picture>
-</div>
+</p>
+
+**Available for work** · [Start a project ↗](https://hilfing.dev/#contact) · [Résumé PDF](https://hilfing.dev/HilFing.pdf) · [contact@hilfing.dev](mailto:contact@hilfing.dev)
