@@ -10,7 +10,7 @@
 </p>
 
 <p>
-  <a href="https://hilfing.dev/work/automint.html"><picture><source media="(max-width: 960px)" srcset="assets/escrow-mobile.svg"><img src="assets/escrow.svg" width="100%" alt="AutoMint — co-founder and sole developer since 2024. 2026-12-22 UTC · $6,411,423 volume settled · 72,179 deals settled · 12,048 traders · $400K+ monthly estimate. Read the case study."></picture></a>
+  <a href="https://hilfing.dev/work/automint.html"><picture><source media="(max-width: 960px)" srcset="assets/escrow-mobile.svg"><img src="assets/escrow.svg" width="100%" alt="AutoMint — co-founder and sole developer since 2024. 2026-12-22 UTC · $6,412,916 volume settled · 72,204 deals settled · 12,055 traders · $400K+ monthly estimate. Read the case study."></picture></a>
 </p>
 
 <p align="center">
