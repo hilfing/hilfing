@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="900" height="324" viewBox="0 0 900 324" role="img" aria-labelledby="title">
-<title id="title">AutoMint · 2026-12-23 UTC · $6,434,996 volume settled · 72,459 deals settled · 12,115 traders · $400K+ monthly estimate</title>
+<title id="title">AutoMint · 2026-12-24 UTC · $6,435,789 volume settled · 72,474 deals settled · 12,127 traders · $400K+ monthly estimate</title>
 <style>@media (prefers-reduced-motion:no-preference){
 .coin{animation:float 4s ease-in-out infinite alternate}
 @keyframes float{to{transform:translateY(-9px)}}
@@ -122,12 +122,12 @@
 <g transform="translate(40 159) scale(0.0105 -0.0105)" fill="#b2bfc5"><use x="0" xlink:href="#b67"/><use x="1421" xlink:href="#b111"/><use x="2601" xlink:href="#b45"/><use x="3395" xlink:href="#b102"/><use x="4096" xlink:href="#b111"/><use x="5276" xlink:href="#b117"/><use x="6468" xlink:href="#b110"/><use x="7660" xlink:href="#b100"/><use x="8838" xlink:href="#b101"/><use x="9989" xlink:href="#b114"/><use x="11080" xlink:href="#b38"/><use x="12718" xlink:href="#b115"/><use x="13748" xlink:href="#b111"/><use x="14928" xlink:href="#b108"/><use x="15424" xlink:href="#b101"/><use x="16929" xlink:href="#b100"/><use x="18107" xlink:href="#b101"/><use x="19258" xlink:href="#b118"/><use x="20300" xlink:href="#b101"/><use x="21451" xlink:href="#b108"/><use x="21947" xlink:href="#b111"/><use x="23127" xlink:href="#b112"/><use x="24303" xlink:href="#b101"/><use x="25454" xlink:href="#b114"/></g>
 <path d="M40 220H860" stroke="#293839" stroke-width="1" fill="none"/>
 <!-- totals -->
-<text x="860" y="209" font-family="monospace" font-size="12" fill="#96aaa9" text-anchor="end">AS OF 2026-12-23 UTC</text>
-<g fill="#9adac2" transform="translate(40 274) scale(0.031 -0.031)"><use x="0" xlink:href="#f36"/><use x="752" xlink:href="#f54"/><use x="1569" xlink:href="#f44"/><use x="1865" xlink:href="#f52"/><use x="2682" xlink:href="#f51"/><use x="3527" xlink:href="#f52"/><use x="4344" xlink:href="#f44"/><use x="4640" xlink:href="#f57"/><use x="5457" xlink:href="#f57"/><use x="6274" xlink:href="#f54"/></g>
+<text x="860" y="209" font-family="monospace" font-size="12" fill="#96aaa9" text-anchor="end">AS OF 2026-12-24 UTC</text>
+<g fill="#9adac2" transform="translate(40 274) scale(0.031 -0.031)"><use x="0" xlink:href="#f36"/><use x="752" xlink:href="#f54"/><use x="1569" xlink:href="#f44"/><use x="1865" xlink:href="#f52"/><use x="2682" xlink:href="#f51"/><use x="3527" xlink:href="#f53"/><use x="4344" xlink:href="#f44"/><use x="4640" xlink:href="#f55"/><use x="5457" xlink:href="#f56"/><use x="6274" xlink:href="#f57"/></g>
 <text x="40" y="301" font-family="system-ui, sans-serif" font-weight="500" font-size="16" fill="#b2bfc5">Volume settled</text>
-<g fill="#9adac2" transform="translate(302 274) scale(0.031 -0.031)"><use x="0" xlink:href="#f55"/><use x="817" xlink:href="#f50"/><use x="1662" xlink:href="#f44"/><use x="1958" xlink:href="#f52"/><use x="2775" xlink:href="#f53"/><use x="3592" xlink:href="#f57"/></g>
+<g fill="#9adac2" transform="translate(302 274) scale(0.031 -0.031)"><use x="0" xlink:href="#f55"/><use x="817" xlink:href="#f50"/><use x="1662" xlink:href="#f44"/><use x="1958" xlink:href="#f52"/><use x="2775" xlink:href="#f55"/><use x="3592" xlink:href="#f52"/></g>
 <text x="302" y="301" font-family="system-ui, sans-serif" font-weight="500" font-size="16" fill="#b2bfc5">Deals settled</text>
-<g fill="#9adac2" transform="translate(489 274) scale(0.031 -0.031)"><use x="0" xlink:href="#f49"/><use x="657" xlink:href="#f50"/><use x="1502" xlink:href="#f44"/><use x="1798" xlink:href="#f49"/><use x="2455" xlink:href="#f49"/><use x="3112" xlink:href="#f53"/></g>
+<g fill="#9adac2" transform="translate(489 274) scale(0.031 -0.031)"><use x="0" xlink:href="#f49"/><use x="657" xlink:href="#f50"/><use x="1502" xlink:href="#f44"/><use x="1798" xlink:href="#f49"/><use x="2455" xlink:href="#f50"/><use x="3300" xlink:href="#f55"/></g>
 <text x="489" y="301" font-family="system-ui, sans-serif" font-weight="500" font-size="16" fill="#b2bfc5">Traders</text>
 <g fill="#9adac2" transform="translate(665 274) scale(0.031 -0.031)"><use x="0" xlink:href="#f36"/><use x="752" xlink:href="#f52"/><use x="1569" xlink:href="#f48"/><use x="2386" xlink:href="#f48"/><use x="3203" xlink:href="#f75"/><use x="4048" xlink:href="#f43"/></g>
 <text x="665" y="301" font-family="system-ui, sans-serif" font-weight="500" font-size="16" fill="#b2bfc5">Monthly estimate</text>
